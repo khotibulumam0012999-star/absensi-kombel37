@@ -1,20 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Absensi</title>
-
-  <!-- FAVICON: ACADEMIC ORBIT -->
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-
   <meta name="description" content="Portal Absensi & Klaim Sertifikat." />
-
+  
   <!-- Hanya load 1 font untuk mempercepat loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-
+  
   <style>
     :root {
       --primary: #2563eb;
@@ -26,22 +21,22 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    
     html, body {
       height: 100%;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif; /* Fallback ke font sistem agar lebih cepat */
       background: var(--bg-light);
       color: var(--text-dark);
       overflow: hidden;
     }
 
-    /* --- NAVBAR --- */
+    /* --- NAVBAR (Disederhanakan untuk performa) --- */
     nav {
       position: fixed;
       top: 0;
       width: 100%;
       height: 60px;
-      background: var(--white);
+      background: var(--white); /* Hilangkan blur agar lebih ringan */
       border-bottom: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
@@ -147,7 +142,6 @@
       border-radius: 10px; text-decoration: none;
       font-weight: 600; font-size: 15px;
     }
-
     .btn-primary:hover { background: var(--primary-dark); }
 
     @media (max-width: 640px) {
@@ -170,7 +164,7 @@
         <div class="nav-subtitle">Sistem Digital</div>
       </div>
     </div>
-
+    
     <div class="nav-badge">
       <span class="dot"></span>
       <span>Server Aktif</span>
@@ -241,4 +235,4 @@
     })();
   </script>
 </body>
-</html>
+</html> Silahkan berikan kode update nya
