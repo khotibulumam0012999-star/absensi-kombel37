@@ -324,26 +324,36 @@
       const frame = document.getElementById('app');
       const fallback = document.getElementById('fallback');
       let loaded = false;
+      const loadStart = Date.now();
+      const MIN_DISPLAY = 5000; // Total loading minimal 5 detik
+      const FADE_DURATION = 350;
+
+      function hideLoaderAndShowFallback(showFallback) {
+        const elapsed = Date.now() - loadStart;
+        const remaining = Math.max(0, MIN_DISPLAY - elapsed);
+        setTimeout(function () {
+          loader.classList.add('hide');
+          setTimeout(function () {
+            loader.style.display = 'none';
+            if (showFallback) fallback.style.display = 'flex';
+          }, FADE_DURATION);
+        }, remaining);
+      }
 
       frame.addEventListener('load', function () {
         loaded = true;
-        loader.classList.add('hide');
-        setTimeout(function () { loader.style.display = 'none'; }, 350);
+        hideLoaderAndShowFallback(false);
       });
 
-      // Timeout 8 detik
+      // Timeout 8 detik (fallback jika GAS gagal)
       setTimeout(function () {
         if (!loaded) {
-          loader.classList.add('hide');
-          setTimeout(function () { loader.style.display = 'none'; }, 350);
-          fallback.style.display = 'flex';
+          hideLoaderAndShowFallback(true);
         }
       }, 8000);
 
       frame.addEventListener('error', function () {
-        loader.classList.add('hide');
-        setTimeout(function () { loader.style.display = 'none'; }, 350);
-        fallback.style.display = 'flex';
+        hideLoaderAndShowFallback(true);
       });
 
       document.getElementById('fallback-link').setAttribute('href', GAS_URL);
