@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Absensi Kombel</title>
+  <title>Absensi Kombel 37</title>
   <meta name="description" content="Portal Absensi & Klaim Sertifikat." />
   
-  <!-- Hanya load 1 font untuk mempercepat loading -->
+  <!-- Load font Inter + Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   
   <style>
     :root {
@@ -24,19 +24,19 @@
     
     html, body {
       height: 100%;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif; /* Fallback ke font sistem agar lebih cepat */
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg-light);
       color: var(--text-dark);
       overflow: hidden;
     }
 
-    /* --- NAVBAR (Disederhanakan untuk performa) --- */
+    /* --- NAVBAR --- */
     nav {
       position: fixed;
       top: 0;
       width: 100%;
       height: 60px;
-      background: var(--white); /* Hilangkan blur agar lebih ringan */
+      background: var(--white);
       border-bottom: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
@@ -70,28 +70,131 @@
       background: #10b981; border-radius: 50%;
     }
 
-    /* --- LOADING SCREEN --- */
+    /* --- LOADING SCREEN (Ikon 'S' + Dual Ring + Bar) --- */
     #loader {
       position: fixed;
       inset: 60px 0 0 0;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      gap: 16px;
       background: var(--bg-light);
       z-index: 50;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #loader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    .loader-icon {
-      width: 40px; height: 40px;
-      border: 4px solid #e2e8f0;
-      border-top-color: var(--primary);
+    .loader-logo-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-ring {
+      position: absolute;
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      box-sizing: border-box;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Ring Luar: hijau tua jelas, 3px, searah jarum jam */
+    .loader-ring.ring-outer {
+      inset: 0;
+      border: 3px solid transparent;
+      border-top-color: #047857;
+      border-right-color: #047857;
+      border-bottom-color: #047857;
+      border-left-color: #e2e8f0;
+      animation: spinCW 1.6s linear infinite;
+    }
 
-    .loader-text { font-weight: 600; font-size: 14px; }
+    /* Ring Dalam: abu-abu sage lembut, 2.2px, berlawanan arah */
+    .loader-ring.ring-inner {
+      inset: 6px;
+      border: 2.2px solid transparent;
+      border-top-color: #b8c9c6;
+      border-right-color: #b8c9c6;
+      border-left-color: #b8c9c6;
+      border-bottom-color: rgba(184, 201, 198, 0.22);
+      animation: spinCCW 1.2s linear infinite;
+    }
+
+    /* Badge logo S — gambar favicon + efek bernapas halus */
+    .loader-logo {
+      position: relative;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+      overflow: hidden;
+      animation: breath 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .loader-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+    @keyframes breath {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 4px 14px rgba(15, 118, 110, 0.35);
+      }
+    }
+
+    .loader-text {
+      margin-top: 18px;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      text-align: center;
+      line-height: 1.4;
+      letter-spacing: 0.1px;
+    }
+
+    .loader-bar {
+      margin-top: 12px;
+      width: 180px;
+      height: 2px;
+      background: rgba(15, 118, 110, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .loader-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 42px;
+      background: #065f46;
+      border-radius: 999px;
+      animation: loaderBar 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    @keyframes loaderBar {
+      0% { transform: translateX(-60px); }
+      100% { transform: translateX(190px); }
+    }
 
     /* --- IFRAME WRAPPER --- */
     #frame-wrapper {
@@ -171,9 +274,18 @@
     </div>
   </nav>
 
+  <!-- LOADING SCREEN DENGAN IKON 'S' + DUAL RING -->
   <div id="loader">
-    <div class="loader-icon"></div>
+    <div class="loader-logo-wrap">
+      <div class="loader-ring ring-outer"></div>
+      <div class="loader-ring ring-inner"></div>
+      <div class="loader-logo">
+        <!-- GANTI URL INI DENGAN URL FAVICON 'S' ANDA -->
+        <img src="https://drive.google.com/thumbnail?id=14xcsv24wMZCnBjSAKs6oWES98Fiaw2XF&sz=w512" alt="Logo S" />
+      </div>
+    </div>
     <div class="loader-text">Memuat Portal...</div>
+    <div class="loader-bar"></div>
   </div>
 
   <div id="frame-wrapper">
@@ -215,19 +327,22 @@
 
       frame.addEventListener('load', function () {
         loaded = true;
-        loader.style.display = 'none';
+        loader.classList.add('hide');
+        setTimeout(function () { loader.style.display = 'none'; }, 350);
       });
 
       // Timeout 8 detik
       setTimeout(function () {
         if (!loaded) {
-          loader.style.display = 'none';
+          loader.classList.add('hide');
+          setTimeout(function () { loader.style.display = 'none'; }, 350);
           fallback.style.display = 'flex';
         }
       }, 8000);
 
       frame.addEventListener('error', function () {
-        loader.style.display = 'none';
+        loader.classList.add('hide');
+        setTimeout(function () { loader.style.display = 'none'; }, 350);
         fallback.style.display = 'flex';
       });
 
@@ -235,4 +350,4 @@
     })();
   </script>
 </body>
-</html> Silahkan berikan kode update nya
+</html>
