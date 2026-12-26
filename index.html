@@ -336,6 +336,10 @@
           setTimeout(function () {
             loader.style.display = 'none';
             if (showFallback) fallback.style.display = 'flex';
+            // ====== KIRIM SINYAL KE IFRAME GAS: "loading sudah selesai" ======
+            try {
+              frame.contentWindow.postMessage('GAS_VISIBLE', '*');
+            } catch (e) { /* iframe belum siap, abaikan */ }
           }, FADE_DURATION);
         }, remaining);
       }
